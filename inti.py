@@ -6,7 +6,7 @@ from ultralytics import YOLO
 # Path video dan model (relatif terhadap folder repo).
 # Bisa diganti lewat argumen: python inti.py [video.mp4] [model/best.pt]
 VIDEO_PATH = sys.argv[1] if len(sys.argv) > 1 else "ayam.mp4"
-MODEL_PATH = sys.argv[2] if len(sys.argv) > 2 else os.path.join("model", "best.pt")
+MODEL_PATH = sys.argv[2] if len(sys.argv) > 2 else "best.pt"
 
 def main():
     # Cek apakah file ada secara fisik
