@@ -25,7 +25,7 @@ It was built during a **Project-Based Learning (PBL) internship** run by **Telko
 |---|---|
 | `main.py` | full system: YOLO + ByteTrack tracking, Isolation Forest anomaly detection, heatmap and motion arrows |
 | `inti.py` | simple version: runs the YOLO detector on a video file and shows the boxes |
-| `model/best.pt` | trained detector weights |
+| `best.pt` | trained detector weights |
 | `requirements.txt` | Python packages |
 
 ## Requirements
@@ -45,7 +45,7 @@ python main.py 1
 python main.py path/to/video.mp4
 
 # Simple detection on a video file (default: ayam.mp4 and model/best.pt)
-python inti.py path/to/video.mp4 model/best.pt
+python inti.py path/to/video.mp4 best.pt
 ```
 
 Keyboard controls in `main.py`:
