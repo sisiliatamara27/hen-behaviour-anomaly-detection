@@ -11,7 +11,7 @@ from ultralytics import YOLO
 from sklearn.ensemble import IsolationForest
 
 CONFIG = {
-    "model_path": "model/best.pt",
+   "model_path": "best.pt",
     "video_source": 0,  # 0 or "/dev/video10"
 
     "resolution": (1280, 720),   # capture size
