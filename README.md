@@ -1,11 +1,24 @@
 # Abnormal Hen Behaviour Detection with YOLO and Isolation Forest
 
 A smart-farming prototype that watches hens through a camera, tracks every bird, and flags unusual movement in real time.
-It was built during a **Project-Based Learning (PBL) internship** run by **Telkom University** in collaboration with
-**Ritsumeikan University, Japan** (October 2025 – January 2026), and was later awarded **3rd place at CEIC 2026**
+It was built as an international **Project-Based Learning (PBL)** project by students of **Ritsumeikan University (Japan)**,
+**Telkom University Surabaya** and **Universitas Dinamika** (October 2025 – January 2026).
+A further development of the project by Sisilia Nona Tamara won **3rd place at CEIC 2026**
 (Computer Engineering Innovation Challenge, Telkom University Surabaya).
 
-![Example output](output-1.png)
+## Poster
+
+![Project poster](poster.jpg)
+
+## Data
+
+- 3 MP4 videos from a real chicken coop, 45 minutes in total, recorded in 3 time/lighting conditions
+- Every 5th frame extracted; about 300 labelled images per condition (about 900 in total)
+- Label: bounding boxes for "laying hen"
+- Split: 70 / 20 / 10 (train / validation / test)
+- Detector: YOLOv11-s with pre-trained weights, evaluated with precision, recall, mAP@0.5 and mAP@0.5:0.95
+
+The videos and labelled images are not included in this repository.
 
 ## How it works
 
@@ -44,7 +57,7 @@ python main.py
 python main.py 1
 python main.py path/to/video.mp4
 
-# Simple detection on a video file (default: ayam.mp4 and model/best.pt)
+# Simple detection on a video file (default: ayam.mp4 and best.pt)
 python inti.py path/to/video.mp4 best.pt
 ```
 
@@ -64,15 +77,18 @@ dictionary at the top of `main.py`.
 
 - The first 300 frames are used to learn normal behaviour, so the camera should see the hens behaving normally at the start.
 - Speed is measured in pixels, so results depend on the camera position and distance.
-- The recordings used for training and testing are not included in this repository.
+- Re-identification after a hen disappears, overlapping hens and false positives are still open problems.
+  Future work includes better tracking, a larger dataset and a custom-trained LSTM-Autoencoder.
 
 ## Authors
 
-- **Sisilia Nona Tamara** — Telkom University Surabaya
-- **Askar Urisbayev** — Ritsumeikan University, Japan
 - **Maksym Sydorov** — Ritsumeikan University, Japan
+- **Askar Urisbayev** — Ritsumeikan University, Japan
+- **Sisilia Nona Tamara** — Telkom University Surabaya
+- **Zenkey Soma Mahendra** — Telkom University Surabaya
+- **Nur Salim Hidayatullah** — Telkom University Surabaya
+- **David Julius Sanjaya** — Universitas Dinamika
+- **Enrico Richie** — Universitas Dinamika
 
 Supervised by Dr. Mohammad Yanuar Hariyawan, S.T., M.T. (Telkom University) and
 Prof. Victor V. Kryssanov, Ph.D. (Ritsumeikan University).
-
-
